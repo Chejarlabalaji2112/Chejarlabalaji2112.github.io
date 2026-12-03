@@ -360,7 +360,7 @@
     <footer>
         <div class="wrap">
             <span>&copy; <span id="year"></span> Balaji Chejarla</span>
-            <span>Still developing.</span>
+            <span id="visits" aria-label="Visitors"></span>
         </div>
     </footer>
 
@@ -561,6 +561,22 @@
             card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
             card.style.setProperty('--my', (e.clientY - r.top) + 'px');
         }, { passive: true });
+
+        // Visitor count (bottom-right of footer). Each browser is counted once.
+        (function visits() {
+            const base = 'https://abacus.jasoncameron.dev';
+            const key = 'chejarlabalaji2112-github-io/visitors';
+            let counted = false;
+            try { counted = localStorage.getItem('bc-counted') === '1'; } catch (e) {}
+            fetch(`${base}/${counted ? 'get' : 'hit'}/${key}`)
+                .then(r => r.ok ? r.json() : Promise.reject())
+                .then(d => {
+                    if (typeof d.value !== 'number') return;
+                    $('visits').textContent = d.value;
+                    try { localStorage.setItem('bc-counted', '1'); } catch (e) {}
+                })
+                .catch(() => {});
+        })();
 
         // Skills
         $('skills-list').innerHTML = data.skills.map(s => `<span>${s}</span>`).join('');
