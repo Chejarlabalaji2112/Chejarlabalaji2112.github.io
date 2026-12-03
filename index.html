@@ -190,6 +190,12 @@
         .markdown-body pre code { background: transparent; padding: 0; color: #a1a1aa; }
         .markdown-body blockquote { border-left: 3px solid var(--accent); padding-left: 1.5rem; color: #fff; font-style: italic; background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 0 8px 8px 0; }
         
+        .markdown-body table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; display: block; overflow-x: auto; }
+        .markdown-body th, .markdown-body td { border: 1px solid var(--glass-border); padding: 0.6rem 0.8rem; text-align: left; vertical-align: top; }
+        .markdown-body th { color: #fff; background: rgba(0, 242, 234, 0.08); }
+        .markdown-body ul, .markdown-body ol { margin: 0 0 1.2rem 1.5rem; }
+        .markdown-body hr { border: none; border-top: 1px solid var(--glass-border); margin: 2rem 0; }
+
         .modal-close {
             position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none;
             color: #fff; font-size: 2rem; cursor: pointer; transition: color 0.2s;
@@ -274,7 +280,7 @@
             <h2>Communication Link</h2>
             <div class="item" style="grid-template-columns: 1fr; text-align: center; padding: 3rem; cursor: default;">
                 <h3 style="color:white; margin-bottom:1rem; font-family: var(--font-head);">Let's Build the Future</h3>
-                <p style="margin-bottom: 2rem;">Open for collaborations on Neuro-symbolic AI and Robotics.</p>
+                <p style="margin-bottom: 2rem;">Open for collaborations on Cognitive Developmental Robotics.</p>
                 <a id="email-link" style="font-size: 1.2rem; font-weight: 600; color: var(--accent);"></a>
                 <div id="social-links" style="margin-top: 1.5rem; font-size: 0.9rem;"></div>
             </div>
@@ -360,24 +366,23 @@
         const data = {
             profile: {
                 name: "Balaji Chejarla",
-                role: "Agentic AI & Robotics Researcher",
-                about: "Architecting the next generation of adaptive intelligence. Specializing in Neuro-symbolic AI, Cognitive Architectures, and World Models.",
+                role: "Robotics Engineer · Cognitive Developmental Robotics",
+                about: "Robotics engineer exploring how robots can learn the way infants do. Interested in Cognitive Developmental Robotics, Developmental Science, and Embodied Learning.",
                 email: "balajichejarla02@gmail.com",
-                linkedin: "https://linkedin.com",
-                github: "https://github.com"
+                linkedin: "https://www.linkedin.com/in/balaji-c-0ba80a284"
             },
             experience: [
+                {
+                    role: "Robotics Engineer",
+                    company: "Mowito",
+                    period: "May '26 - Present",
+                    desc: "Building robotics software, while researching cognitive developmental robotics — how robots can learn the way infants do."
+                },
                 {
                     role: "Robotics Software Engineer Trainee",
                     company: "BotForge Labs (IIT Madras)",
                     period: "May '25 - Aug '25",
                     desc: "Fine-tuned VLA models and engineered MuJoCo digital twins for real-time validation, reducing data collection cycles by 70%."
-                },
-                {
-                    role: "Independent Researcher",
-                    company: "Self-Guided",
-                    period: "Current",
-                    desc: "Investigating JEPA and NARS architectures to solve causal reasoning limitations in current LLMs."
                 }
             ],
             projects: [
@@ -406,9 +411,26 @@
             // ⬇️ UPDATE THIS with your real filenames
             publications: [
                 {
+                    title: "Why Losing Hurts More Than Winning: Kahneman on Risk",
+                    image: "images/risk.svg",
+                    type: "internal",
+                    url: "posts/Why-Losing-Hurts-More-Than-Winning-Kahneman-on-Risk.md"
+                },
+                {
+                    title: "From Reflexes to Thinking: The First Two Years",
+                    image: "images/first_two_years.jpeg",
+                    type: "internal",
+                    url: "posts/From-Reflexes-to-Thinking-The-First-Two-Years.md"
+                },
+                {
+                    title: "Born Ready: The Reflexes Babies Come With",
+                    image: "images/newborn_reflexes.jpeg",
+                    type: "internal",
+                    url: "posts/Born-Ready-The-Reflexes-Babies-Come-With.md"
+                },
+                {
                     title: "Language: More Than a Tool for Communication",
                     image: "images/language.png",
-                    date: "Feb 2026",
                     type: "internal",
                     url: "posts/Language:-More-Than-a-Tool-for-Communication.md"
                 },
@@ -416,21 +438,18 @@
                {
                     title: "Are Vision Language Action models actually helping?",
                     image: "images/robot_learning.png",
-                    date: "Jan 2026",
                     type: "internal",
                     url: "posts/Are-Vision-Language-Action-models-actually-helpings.md"
                 },
                 {
                     title: "The Big Picture of AI: Beyond Hacks and Shortcuts",
                     image: "images/TBP.png",
-                    date: "Sep 2025",
                     type: "internal",
                     url: "posts/The-Big-Picture-of-AI-Beyond-Hacks-and-Shortcuts.md"
                 },
                 {
                     title: "Why LLMs Should Avoid Subjective Adjectives?",
                     image: "images/WLS.png",
-                    date: "Aug 2025",
                     type: "internal", 
                     url: "posts/Why-LLMs-Should-Avoid-Subjective-Adjectives.md" // Path to your markdown file
                 }
@@ -472,10 +491,10 @@
                         <p class="item-meta" style="margin-bottom:0.5rem;">Project</p>
                         <p>${proj.desc}</p>
                         <div class="tags">${tags}</div>
-                        <a href="${proj.link}" target="_blank"
+                        ${proj.link ? `<a href="${proj.link}" target="_blank"
                            style="display:block; margin-top:1rem; color:var(--accent); font-weight:600;">
                             Codebase ↗
-                        </a>
+                        </a>` : ''}
                     </div>
                 </div>`;
         });
@@ -494,8 +513,7 @@
 
         
                     <div class="item-content">
-                        <h3>${pub.title}</h3>
-                        <div class="item-meta" style="margin: 0.3rem 0 0.8rem 0;">${pub.date}</div>
+                        <h3 style="margin-bottom:0.8rem;">${pub.title}</h3>
                         <p style="font-size:0.9rem;">
                             ${pub.type === 'internal' ? 'Read Article →' : 'External Link ↗'}
                         </p>
@@ -514,7 +532,7 @@
 
         // Contact
         const el = document.getElementById('email-link'); el.href = "mailto:" + data.profile.email; el.innerText = data.profile.email;
-        document.getElementById('social-links').innerHTML = `<a href="${data.profile.linkedin}">LinkedIn</a> &nbsp;/&nbsp; <a href="${data.profile.github}">GitHub</a>`;
+        document.getElementById('social-links').innerHTML = `<a href="${data.profile.linkedin}" target="_blank">LinkedIn ↗</a>`;
         document.getElementById('year').innerText = new Date().getFullYear();
 
 

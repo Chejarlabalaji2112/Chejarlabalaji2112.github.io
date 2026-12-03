@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <rect width="400" height="240" fill="#0d1117"/>
+  <g stroke="#a1a1aa" stroke-opacity="0.4" stroke-width="1.5">
+    <line x1="60" y1="110" x2="340" y2="110"/>
+    <line x1="200" y1="30" x2="200" y2="190"/>
+  </g>
+  <path d="M200 110 C230 80 270 65 340 55" fill="none" stroke="#00f2ea" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M200 110 C185 150 150 175 60 185" fill="none" stroke="#ff5577" stroke-width="3.5" stroke-linecap="round"/>
+  <g font-family="sans-serif" font-size="13" fill="#a1a1aa">
+    <text x="300" y="80">gains</text>
+    <text x="70" y="165">losses</text>
+  </g>
+  <text x="200" y="225" fill="#a1a1aa" font-family="sans-serif" font-size="18" text-anchor="middle" letter-spacing="3">LOSSES LOOM LARGER</text>
+</svg>
