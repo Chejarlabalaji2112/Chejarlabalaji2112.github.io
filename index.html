@@ -4,384 +4,378 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Balaji Chejarla | AI & Robotics</title>
-    
+    <meta name="description" content="Balaji Chejarla — robotics engineer exploring cognitive developmental robotics: how robots can learn the way infants do.">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
     <style>
-        
         :root {
-            --bg-body: #0a0a0a;
-            --text-main: #ffffff;
-            --text-muted: #a1a1aa;
-            --accent: #00f2ea; /* Neon Cyan */
-            --accent-glow: rgba(0, 242, 234, 0.4);
-            --glass-bg: rgba(20, 20, 20, 0.6);
-            --glass-border: rgba(255, 255, 255, 0.08);
-            --card-hover: rgba(30, 30, 30, 0.8);
-            --font-head: 'Space Grotesk', sans-serif;
-            --font-body: 'Inter', sans-serif;
+            --bg: #0a0c0f;
+            --bg-raised: #111419;
+            --bg-card: #13171d;
+            --line: rgba(255, 255, 255, 0.08);
+            --line-strong: rgba(255, 255, 255, 0.16);
+            --text: #ece9e2;
+            --muted: #8d929c;
+            --accent: #6ee7b7;
+            --accent-soft: rgba(110, 231, 183, 0.12);
+            --warm: #f3c98b;
+            --serif: 'Instrument Serif', Georgia, serif;
+            --sans: 'Inter', system-ui, sans-serif;
+            --mono: 'JetBrains Mono', ui-monospace, monospace;
+            --radius: 18px;
+            --max: 1120px;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
-
+        html { scroll-behavior: smooth; }
         body {
-            font-family: var(--font-body);
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            line-height: 1.7;
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
+        body.reading { overflow: hidden; }
+        a { color: inherit; text-decoration: none; }
+        img { display: block; max-width: 100%; }
+        ::selection { background: var(--accent); color: var(--bg); }
 
-        /* --- BACKGROUND CANVAS --- */
-        #neural-canvas {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1; opacity: 0.6;
-        }
+        .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
 
-        /* --- LAYOUT --- */
-        .container {
-            max-width: 900px; margin: 0 auto; padding: 0 1.5rem;
-            position: relative; z-index: 1;
+        /* ---------- NAV ---------- */
+        .nav {
+            position: fixed; inset: 0 0 auto 0; z-index: 20;
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            background: rgba(10, 12, 15, 0.6);
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s;
         }
+        .nav.scrolled { border-bottom-color: var(--line); }
+        .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+        .monogram { font-family: var(--serif); font-size: 1.5rem; letter-spacing: 0.01em; }
+        .monogram em { color: var(--accent); }
+        .nav-links { display: flex; gap: 2rem; font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+        .nav-links a { transition: color 0.2s; }
+        .nav-links a:hover { color: var(--text); }
 
-        /* --- NAV --- */
-        nav {
-            padding: 2rem 0; display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 4rem; backdrop-filter: blur(5px);
+        /* ---------- HERO ---------- */
+        .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 7rem 0 4rem; overflow: hidden; }
+        #growth-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+        .hero::after {
+            content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+            background: linear-gradient(90deg, rgba(10,12,15,0.85) 0%, rgba(10,12,15,0.45) 45%, transparent 75%),
+                        linear-gradient(to bottom, transparent 75%, var(--bg));
         }
-        .logo { 
-            font-family: var(--font-head); font-weight: 700; font-size: 1.5rem; letter-spacing: -1px; 
-            background: linear-gradient(90deg, #fff, var(--text-muted));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        .hero .wrap { position: relative; z-index: 1; width: 100%; }
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            font-family: var(--mono); font-size: 0.78rem; color: var(--muted);
+            border: 1px solid var(--line-strong); border-radius: 999px; padding: 0.4rem 0.9rem;
+            background: rgba(10, 12, 15, 0.5);
         }
-
-        /* --- HERO --- */
-        .hero { margin-bottom: 6rem; position: relative; }
-        
-        .status-badge {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: rgba(0, 242, 234, 0.1); border: 1px solid rgba(0, 242, 234, 0.2);
-            color: var(--accent); padding: 0.3rem 0.8rem; border-radius: 50px;
-            font-size: 0.8rem; font-weight: 600; margin-bottom: 1.5rem;
-            font-family: var(--font-head); box-shadow: 0 0 15px rgba(0, 242, 234, 0.1);
-        }
-        .status-dot {
-            width: 8px; height: 8px; background: var(--accent); border-radius: 50%;
-            box-shadow: 0 0 0 rgba(0, 242, 234, 0.7); animation: pulse-dot 2s infinite;
-        }
-        @keyframes pulse-dot {
-            0% { box-shadow: 0 0 0 0 rgba(0, 242, 234, 0.7); }
-            70% { box-shadow: 0 0 0 6px rgba(0, 242, 234, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(0, 242, 234, 0); }
-        }
-
+        .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2.2s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(110,231,183,0.6); } 70% { box-shadow: 0 0 0 10px rgba(110,231,183,0); } 100% { box-shadow: 0 0 0 0 rgba(110,231,183,0); } }
         .hero h1 {
-            font-family: var(--font-head); font-size: 3.5rem; font-weight: 700;
-            line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -1.5px;
-            animation: slideUp 0.8s ease-out forwards;
+            font-family: var(--serif); font-weight: 400;
+            font-size: clamp(3.2rem, 9vw, 7.5rem); line-height: 0.95; letter-spacing: -0.02em;
+            margin: 1.8rem 0 1.5rem;
         }
-        .hero p {
-            font-size: 1.2rem; color: var(--text-muted); max-width: 650px;
-            animation: slideUp 0.8s ease-out 0.2s forwards; opacity: 0;
+        .hero h1 em { color: var(--accent); }
+        .hero h1 .name { display: block; font-size: 0.42em; color: var(--muted); font-style: normal; margin-bottom: 0.6rem; letter-spacing: 0; }
+        .hero p.intro { max-width: 560px; color: #c3c6cc; font-size: 1.1rem; font-weight: 300; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.4rem; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.85rem 1.4rem; border-radius: 999px; font-weight: 500; font-size: 0.95rem;
+            border: 1px solid var(--line-strong); transition: all 0.25s;
         }
+        .btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+        .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -10px var(--accent); }
+        .btn.ghost:hover { border-color: var(--text); }
+        .scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 1; font-family: var(--mono); font-size: 0.7rem; color: var(--muted); letter-spacing: 0.2em; }
 
-        /* --- SECTIONS --- */
-        .section { margin-bottom: 6rem; }
-        h2 {
-            font-family: var(--font-head); font-size: 1rem; text-transform: uppercase;
-            letter-spacing: 2px; color: var(--text-muted); margin-bottom: 2rem;
-            display: flex; align-items: center;
-        }
-        h2::after { content: ''; flex: 1; height: 1px; background: var(--glass-border); margin-left: 1rem; }
+        /* ---------- MARQUEE ---------- */
+        .marquee { border-block: 1px solid var(--line); overflow: hidden; padding: 1.1rem 0; }
+        .marquee-track { display: flex; width: max-content; animation: scroll 40s linear infinite; }
+        .marquee span { font-family: var(--serif); font-size: 1.6rem; padding: 0 1.5rem; white-space: nowrap; color: var(--muted); }
+        .marquee span:nth-child(odd) { font-style: italic; color: var(--text); }
+        .marquee span::after { content: "✦"; font-size: 0.8rem; color: var(--accent); margin-left: 3rem; vertical-align: middle; }
+        @keyframes scroll { to { transform: translateX(-50%); } }
 
-        /* --- GLASS CARDS --- */
-        .grid-list { display: grid; gap: 1rem; }
-        
-        .item {
-            display: grid; grid-template-columns: 1fr 3fr; gap: 2rem; padding: 2rem;
-            background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--glass-border); border-radius: 16px;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            text-decoration: none; color: inherit; position: relative; overflow: hidden;
-            cursor: pointer;
-        }
-        .item:hover {
-            transform: translateY(-3px); background: var(--card-hover);
-            border-color: var(--accent); box-shadow: 0 10px 30px -10px rgba(0, 242, 234, 0.15);
-        }
-        .item::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 2px; height: 100%;
-            background: var(--accent); opacity: 0; transition: opacity 0.3s;
-        }
-        .item:hover::before { opacity: 1; }
-        /* --- RESPONSIVE THUMBNAILS --- */
-        .item-thumbnail {
-            width: 100%;
-            height: 140px;          /* Desktop height */
-            object-fit: cover;
-            border-radius: 12px;
-            transition: 0.25s ease;
-        }
-        
-        /* Hover zoom effect (optional, looks great with glass UI) */
-        .item:hover .item-thumbnail {
-            transform: scale(1.03);
-        }
-        
-        /* Tablet breakpoint */
-        @media (max-width: 900px) {
-            .item-thumbnail {
-                height: 120px;
-            }
-        }
-        
-        /* Mobile breakpoint */
-        @media (max-width: 768px) {
-            .item-thumbnail {
-                height: 200px;       /* Makes image larger since it becomes full width */
-            }
+        /* ---------- SECTIONS ---------- */
+        section.block { padding: 7rem 0 2rem; }
+        .stage { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem; }
+        .block h2, .contact h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.05; margin-bottom: 0.8rem; }
+        .block h2 em { color: var(--muted); }
+        .lede { color: var(--muted); max-width: 560px; margin-bottom: 3rem; }
 
-    /* Mobile layout becomes vertical instead of side-by-side */
-    .item {
-        grid-template-columns: 1fr !important;
-    }
-}
+        /* Reveal on scroll */
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal.in { opacity: 1; transform: none; }
 
-
-        .item-meta { font-size: 0.9rem; color: var(--text-muted); font-family: var(--font-head); font-weight: 500; }
-        .item-content h3 { font-size: 1.3rem; margin-bottom: 0.5rem; color: #fff; font-family: var(--font-head); }
-        .item-content p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0.75rem; }
-
-        .tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
-        .tag {
-            font-size: 0.75rem; padding: 4px 10px; border-radius: 4px; 
-            background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);
-            color: var(--text-muted); font-family: var(--font-head); transition: 0.2s;
+        /* ---------- EXPERIENCE TIMELINE ---------- */
+        .timeline { position: relative; padding-left: 2rem; border-left: 1px solid var(--line-strong); }
+        .t-item { position: relative; padding: 0 0 3rem; display: grid; grid-template-columns: 180px 1fr; gap: 2rem; }
+        .t-item:last-child { padding-bottom: 0; }
+        .t-item::before {
+            content: ""; position: absolute; left: calc(-2rem - 6px); top: 0.45rem;
+            width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--muted);
         }
-        .item:hover .tag { border-color: rgba(0, 242, 234, 0.3); color: var(--accent); }
+        .t-item.current::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+        .t-period { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); padding-top: 0.25rem; }
+        .t-item h3 { font-size: 1.25rem; font-weight: 500; }
+        .t-company { color: var(--accent); font-size: 0.95rem; margin: 0.15rem 0 0.6rem; }
+        .t-item p { color: #b6bac2; max-width: 620px; }
 
-        /* --- MODAL & MARKDOWN STYLING --- */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8); backdrop-filter: blur(15px);
-            z-index: 100; display: none; justify-content: center; align-items: center;
-            opacity: 0; transition: opacity 0.3s;
+        /* ---------- CARDS ---------- */
+        .grid { display: grid; gap: 1.5rem; }
+        .projects { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+        .card {
+            background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+            overflow: hidden; display: flex; flex-direction: column;
+            transition: transform 0.35s cubic-bezier(.2,.8,.2,1), border-color 0.35s, box-shadow 0.35s, opacity 0.8s ease;
         }
-        .modal-overlay.active { display: flex; opacity: 1; }
-        
-        .modal-content {
-            background: #0f0f0f; border: 1px solid var(--glass-border);
-            width: 90%; max-width: 800px; padding: 3rem; border-radius: 16px;
-            max-height: 85vh; overflow-y: auto; color: var(--text-muted);
-            position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        .card:hover { transform: translateY(-6px); border-color: var(--line-strong); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.8); }
+        .card-media { aspect-ratio: 16 / 10; overflow: hidden; background: #0d1117; }
+        .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .card:hover .card-media img { transform: scale(1.05); }
+        .card-body { padding: 1.4rem 1.5rem 1.6rem; display: flex; flex-direction: column; gap: 0.7rem; flex: 1; }
+        .card-body h3 { font-size: 1.15rem; font-weight: 500; line-height: 1.35; }
+        .card-body p { color: #a9adb6; font-size: 0.93rem; }
+        .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.5rem; }
+        .tag { font-family: var(--mono); font-size: 0.7rem; padding: 0.25rem 0.6rem; border-radius: 6px; background: rgba(255,255,255,0.05); color: var(--muted); }
+        .card-link { font-size: 0.88rem; color: var(--accent); font-weight: 500; }
+        .card-link:hover { text-decoration: underline; }
+
+        /* ---------- WRITING ---------- */
+        .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+        .chip {
+            font-family: var(--mono); font-size: 0.78rem; padding: 0.5rem 1rem; border-radius: 999px;
+            border: 1px solid var(--line-strong); background: transparent; color: var(--muted); cursor: pointer; transition: all 0.2s;
         }
-        
-        /* Markdown Specifics */
-        .markdown-body { font-family: 'Inter', sans-serif; line-height: 1.8; color: #d1d5db; }
-        .markdown-body h1 { color: #fff; font-size: 2rem; margin-bottom: 1.5rem; font-family: var(--font-head); border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem; }
-        .markdown-body h2 { color: #fff; margin-top: 2rem; margin-bottom: 1rem; font-family: var(--font-head); }
-        .markdown-body p { margin-bottom: 1.2rem; }
-        .markdown-body code { background: rgba(0, 242, 234, 0.1); padding: 2px 6px; border-radius: 4px; font-family: monospace; color: var(--accent); font-size: 0.9em; }
-        .markdown-body pre { background: #000; padding: 1.5rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--glass-border); margin: 1.5rem 0; }
-        .markdown-body pre code { background: transparent; padding: 0; color: #a1a1aa; }
-        .markdown-body blockquote { border-left: 3px solid var(--accent); padding-left: 1.5rem; color: #fff; font-style: italic; background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 0 8px 8px 0; }
-        
-        .markdown-body table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; display: block; overflow-x: auto; }
-        .markdown-body th, .markdown-body td { border: 1px solid var(--glass-border); padding: 0.6rem 0.8rem; text-align: left; vertical-align: top; }
-        .markdown-body th { color: #fff; background: rgba(0, 242, 234, 0.08); }
-        .markdown-body ul, .markdown-body ol { margin: 0 0 1.2rem 1.5rem; }
-        .markdown-body hr { border: none; border-top: 1px solid var(--glass-border); margin: 2rem 0; }
+        .chip:hover { color: var(--text); border-color: var(--text); }
+        .chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+        .posts { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+        .post-card { cursor: pointer; text-align: left; font: inherit; color: inherit; }
+        .post-card.hidden { display: none; }
+        .post-meta { display: flex; gap: 0.5rem; align-items: center; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+        .post-meta .topic { color: var(--warm); }
+        .post-card h3 { font-family: var(--serif); font-size: 1.6rem; font-weight: 400; line-height: 1.15; }
+        .read-more { margin-top: auto; font-size: 0.88rem; color: var(--muted); transition: color 0.2s; }
+        .post-card:hover .read-more { color: var(--accent); }
+        .post-card.featured { grid-column: 1 / -1; flex-direction: row; }
+        .post-card.featured .card-media { aspect-ratio: auto; flex: 1.2; min-height: 320px; }
+        .post-card.featured .card-body { flex: 1; padding: 2.4rem; justify-content: center; }
+        .post-card.featured h3 { font-size: 2.4rem; }
 
-        .modal-close {
-            position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none;
-            color: #fff; font-size: 2rem; cursor: pointer; transition: color 0.2s;
+        /* ---------- SKILLS ---------- */
+        .skills { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2rem; }
+        .skills span { padding: 0.65rem 1.15rem; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 0.92rem; transition: all 0.2s; }
+        .skills span:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* ---------- CONTACT ---------- */
+        .contact { text-align: center; padding: 9rem 0 6rem; }
+        .contact h2 { font-size: clamp(2.6rem, 7vw, 5.5rem); }
+        .contact h2 em { color: var(--accent); }
+        .contact p { color: var(--muted); margin: 1rem auto 2.5rem; max-width: 480px; }
+        .email {
+            font-family: var(--serif); font-size: clamp(1.5rem, 3.5vw, 2.4rem); font-style: italic;
+            border-bottom: 1px solid var(--line-strong); padding-bottom: 0.2rem; transition: all 0.25s;
         }
-        .modal-close:hover { color: var(--accent); }
+        .email:hover { color: var(--accent); border-color: var(--accent); }
+        .socials { margin-top: 2rem; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+        .socials a:hover { color: var(--text); }
 
-        /* Loader */
-        .spinner {
-            border: 3px solid rgba(255,255,255,0.1); border-radius: 50%; 
-            border-top: 3px solid var(--accent); width: 30px; height: 30px; 
-            animation: spin 1s linear infinite; margin: 3rem auto; display: block;
+        footer { border-top: 1px solid var(--line); padding: 2rem 0; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+        footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+        /* ---------- READER ---------- */
+        .reader {
+            position: fixed; inset: 0; z-index: 50; background: var(--bg);
+            overflow-y: auto; opacity: 0; visibility: hidden; transform: translateY(30px);
+            transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
         }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-        /* --- FOOTER & UTILS --- */
-        footer { text-align: center; padding: 4rem 0; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--glass-border); margin-top: 4rem; }
-        a { color: inherit; text-decoration: none; transition: color 0.2s; }
-        a:hover { color: var(--accent); }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .item { grid-template-columns: 1fr; gap: 0.5rem; }
-            .hero h1 { font-size: 2.5rem; }
-            .modal-content { padding: 1.5rem; }
+        .reader.open { opacity: 1; visibility: visible; transform: none; }
+        .reader-bar {
+            position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 1.5rem; background: rgba(10, 12, 15, 0.85); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 0.78rem; color: var(--muted);
         }
+        .reader-close { background: none; border: 1px solid var(--line-strong); color: var(--text); border-radius: 999px; padding: 0.45rem 1rem; font: inherit; cursor: pointer; }
+        .reader-close:hover { border-color: var(--accent); color: var(--accent); }
+        .progress { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--accent); width: 0; }
 
-        /* Markdown images – FIX OVERSIZED IMAGES */
-        .markdown-body img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-            margin: 1.8rem auto;
-            border-radius: 14px;
-            box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+        .article { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem 8rem; font-size: 1.08rem; line-height: 1.85; color: #cfd2d8; }
+        .article > p:first-child img { width: 100%; max-height: 420px; object-fit: cover; border-radius: var(--radius); margin: 0 0 1.5rem; }
+        .article h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1.05; color: var(--text); margin-bottom: 2rem; }
+        .article h2 { font-family: var(--serif); font-weight: 400; font-size: 2rem; color: var(--text); margin: 3rem 0 1rem; line-height: 1.15; }
+        .article h3 { font-size: 1.2rem; color: var(--text); margin: 2.2rem 0 0.8rem; font-weight: 600; }
+        .article p { margin-bottom: 1.3rem; }
+        .article strong { color: var(--text); font-weight: 600; }
+        .article a { color: var(--accent); border-bottom: 1px solid currentColor; }
+        .article ul, .article ol { margin: 0 0 1.4rem 1.4rem; }
+        .article li { margin-bottom: 0.45rem; }
+        .article li::marker { color: var(--accent); }
+        .article img { border-radius: 12px; margin: 2rem auto; }
+        .article hr { border: none; height: 1px; background: var(--line); margin: 3rem 0; }
+        .article blockquote {
+            font-family: var(--serif); font-size: 1.55rem; line-height: 1.35; color: var(--text); font-style: italic;
+            border-left: 2px solid var(--accent); padding: 0.4rem 0 0.4rem 1.5rem; margin: 2rem 0;
         }
+        .article blockquote p { margin: 0; }
+        .article code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-soft); color: var(--accent); padding: 0.15em 0.4em; border-radius: 5px; }
+        .article pre { background: var(--bg-raised); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem; overflow-x: auto; margin: 1.5rem 0; }
+        .article pre code { background: none; color: #b6bac2; padding: 0; }
+        .article table { width: 100%; border-collapse: collapse; margin: 2rem 0; font-size: 0.92rem; display: block; overflow-x: auto; }
+        .article th, .article td { border-bottom: 1px solid var(--line); padding: 0.75rem 0.9rem; text-align: left; vertical-align: top; }
+        .article th { color: var(--text); font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; border-bottom-color: var(--line-strong); }
+        .article tr:hover td { background: rgba(255,255,255,0.02); }
+        .spinner { width: 28px; height: 28px; margin: 6rem auto; border: 2px solid var(--line-strong); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.9s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 760px) {
+            .nav-links { gap: 1.1rem; font-size: 0.7rem; }
+            .nav-links a.hide-sm { display: none; }
+            .t-item { grid-template-columns: 1fr; gap: 0.3rem; }
+            .post-card.featured { flex-direction: column; }
+            .post-card.featured .card-media { min-height: 0; aspect-ratio: 16 / 10; flex: none; }
+            .post-card.featured .card-body { padding: 1.4rem 1.5rem 1.6rem; }
+            .post-card.featured h3 { font-size: 1.6rem; }
+            section.block { padding-top: 5rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
     </style>
 </head>
 <body>
 
-    <canvas id="neural-canvas"></canvas>
-
-    <div class="container">
-        <nav>
-            <div class="logo">B. Chejarla</div>
-            <div style="font-size: 0.9rem; font-family: var(--font-head);">
+    <header class="nav" id="nav">
+        <div class="wrap">
+            <a href="#top" class="monogram">B<em>.</em>C</a>
+            <nav class="nav-links">
+                <a href="#experience" class="hide-sm">Experience</a>
+                <a href="#projects" class="hide-sm">Projects</a>
+                <a href="#writing">Writing</a>
                 <a href="#contact">Contact</a>
-            </div>
-        </nav>
-
-        <section class="section hero">
-            <div class="status-badge">
-                <span class="status-dot"></span>
-                Researching
-            </div>
-            <h1 id="profile-name"></h1>
-            <p id="profile-intro"></p>
-        </section>
-
-        <section class="section">
-            <h2>Experience</h2>
-            <div class="grid-list" id="experience-list"></div>
-        </section>
-
-        <section class="section">
-            <h2>Engineering & Research</h2>
-            <div class="grid-list" id="project-list"></div>
-        </section>
-
-        <section class="section">
-            <h2>Publications & Notes</h2>
-            <div class="grid-list" id="publications-list"></div>
-        </section>
-
-        <section class="section">
-            <h2>Stack</h2>
-            <div id="skills-list" style="display: flex; flex-wrap: wrap; gap: 0.75rem;"></div>
-        </section>
-
-        <section id="contact" class="section">
-            <h2>Communication Link</h2>
-            <div class="item" style="grid-template-columns: 1fr; text-align: center; padding: 3rem; cursor: default;">
-                <h3 style="color:white; margin-bottom:1rem; font-family: var(--font-head);">Let's Build the Future</h3>
-                <p style="margin-bottom: 2rem;">Open for collaborations on Cognitive Developmental Robotics.</p>
-                <a id="email-link" style="font-size: 1.2rem; font-weight: 600; color: var(--accent);"></a>
-                <div id="social-links" style="margin-top: 1.5rem; font-size: 0.9rem;"></div>
-            </div>
-        </section>
-
-        <footer>
-            <p>&copy; <span id="year"></span> Balaji Chejarla. <br>System Status: Normal.</p>
-        </footer>
-    </div>
-
-    <div class="modal-overlay" id="post-modal" onclick="closeModal(event)">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeModal(event)">×</button>
-            <div id="modal-body-content" class="markdown-body">
-                </div>
+            </nav>
         </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <canvas id="growth-canvas" aria-hidden="true"></canvas>
+            <div class="wrap">
+                <span class="eyebrow"><span class="pulse"></span><span id="status-line"></span></span>
+                <h1><span class="name" id="profile-name"></span>Teaching robots<br>to <em>grow up.</em></h1>
+                <p class="intro" id="profile-intro"></p>
+                <div class="hero-actions">
+                    <a href="#writing" class="btn primary">Read the writing ↓</a>
+                    <a href="#contact" class="btn ghost">Get in touch</a>
+                </div>
+            </div>
+            <div class="scroll-hint">SCROLL</div>
+        </section>
+
+        <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+        <section class="block" id="experience">
+            <div class="wrap">
+                <div class="stage reveal">Stage 01 — Experience</div>
+                <h2 class="reveal">Where I've <em>been learning.</em></h2>
+                <p class="lede reveal">Building real robots, and the software that lets them learn.</p>
+                <div class="timeline reveal" id="experience-list"></div>
+            </div>
+        </section>
+
+        <section class="block" id="projects">
+            <div class="wrap">
+                <div class="stage reveal">Stage 02 — Projects</div>
+                <h2 class="reveal">Things I've <em>built.</em></h2>
+                <p class="lede reveal">Engineering and research work across robot learning, perception and interaction.</p>
+                <div class="grid projects" id="project-list"></div>
+            </div>
+        </section>
+
+        <section class="block" id="writing">
+            <div class="wrap">
+                <div class="stage reveal">Stage 03 — Writing</div>
+                <h2 class="reveal">Notes on minds, <em>infants & machines.</em></h2>
+                <p class="lede reveal">What I'm reading and thinking about: developmental science, cognition, and what it means for robots.</p>
+                <div class="filters reveal" id="filters"></div>
+                <div class="grid posts" id="publications-list"></div>
+            </div>
+        </section>
+
+        <section class="block" id="stack">
+            <div class="wrap">
+                <div class="stage reveal">Stage 04 — Toolkit</div>
+                <h2 class="reveal">The <em>stack.</em></h2>
+                <div class="skills reveal" id="skills-list"></div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="wrap reveal">
+                <div class="stage">Stage 05 — Connect</div>
+                <h2>Let's build robots<br>that <em>learn.</em></h2>
+                <p id="contact-line"></p>
+                <a id="email-link" class="email"></a>
+                <div class="socials" id="social-links"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span>&copy; <span id="year"></span> Balaji Chejarla</span>
+            <span>Still developing.</span>
+        </div>
+    </footer>
+
+    <div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Article">
+        <div class="reader-bar">
+            <span id="reader-meta">Reading</span>
+            <button class="reader-close" id="reader-close">Close ✕</button>
+            <div class="progress" id="progress"></div>
+        </div>
+        <article class="article" id="article"></article>
     </div>
 
     <script>
-        /* ================================================
-           1. CANVAS ANIMATION ENGINE 
-           ================================================ */
-        const canvas = document.getElementById('neural-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.vx = (Math.random() - 0.5) * 0.5;
-                this.vy = (Math.random() - 0.5) * 0.5;
-                this.size = Math.random() * 2;
-            }
-            update() {
-                this.x += this.vx; this.y += this.vy;
-                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-            }
-            draw() {
-                ctx.fillStyle = 'rgba(0, 242, 234, 0.5)';
-                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
-            }
-        }
-
-        function initParticles() {
-            particles = [];
-            const count = window.innerWidth < 768 ? 40 : 80;
-            for (let i = 0; i < count; i++) particles.push(new Particle());
-        }
-
-        function animate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update(); particles[i].draw();
-                for (let j = i; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
-                    if (distance < 150) {
-                        ctx.beginPath();
-                        ctx.strokeStyle = `rgba(0, 242, 234, ${0.15 - distance/1000})`;
-                        ctx.lineWidth = 1; ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y); ctx.stroke();
-                    }
-                }
-            }
-            requestAnimationFrame(animate);
-        }
-        initParticles(); animate();
-
-
-        /* ================================================
-           2. DATA & LOGIC 
-           ================================================ */
+        // =====================================================================
+        //  CONTENT — edit this block to update the site
+        // =====================================================================
         const data = {
             profile: {
                 name: "Balaji Chejarla",
-                role: "Robotics Engineer · Cognitive Developmental Robotics",
+                status: "Robotics Engineer @ Mowito",
                 about: "Robotics engineer exploring how robots can learn the way infants do. Interested in Cognitive Developmental Robotics, Developmental Science, and Embodied Learning.",
+                contact: "Open for collaborations on Cognitive Developmental Robotics.",
                 email: "balajichejarla02@gmail.com",
                 linkedin: "https://www.linkedin.com/in/balaji-c-0ba80a284"
             },
+            interests: ["Cognitive Developmental Robotics", "Infant Development", "Embodied Learning", "Sensorimotor Learning", "Curiosity", "Cognition", "Robot Learning"],
             experience: [
                 {
                     role: "Robotics Engineer",
                     company: "Mowito",
-                    period: "May '26 - Present",
+                    period: "May '26 — Present",
+                    current: true,
                     desc: "Building robotics software, while researching cognitive developmental robotics — how robots can learn the way infants do."
                 },
                 {
                     role: "Robotics Software Engineer Trainee",
                     company: "BotForge Labs (IIT Madras)",
-                    period: "May '25 - Aug '25",
+                    period: "May '25 — Aug '25",
                     desc: "Fine-tuned VLA models and engineered MuJoCo digital twins for real-time validation, reducing data collection cycles by 70%."
                 }
             ],
@@ -394,183 +388,292 @@
                     link: "https://github.com/Chejarlabalaji2112/mind/tree/llm_agent"
                 },
                 {
-                    title: "Adaptive Speech Emotion Recog",
+                    title: "Adaptive Speech Emotion Recognition",
                     image: "images/emotion_model.png",
                     stack: ["TensorFlow", "Python"],
                     desc: "Dynamic feedback mechanism improving accuracy by 7% via real-time learning rate adaptation.",
                     link: "https://github.com/Chejarlabalaji2112/adaptive_ser"
                 },
-                                {
-                    title: "Custom Task Adaptation with VLA.",
+                {
+                    title: "Custom Task Adaptation with VLA",
                     image: "images/VLA.png",
-                    stack: ["Python", "Lerobot"],
-                    desc: "Implemented a full pipeline for deploying VLA to perform custom pick-and-place tasks",
+                    stack: ["Python", "LeRobot"],
+                    desc: "Implemented a full pipeline for deploying VLA to perform custom pick-and-place tasks.",
                     link: ""
                 }
             ],
-            // ⬇️ UPDATE THIS with your real filenames
+            // Newest first. The first post is shown large as the featured post.
+            // "topic" is used for the filter buttons.
             publications: [
                 {
                     title: "Why Losing Hurts More Than Winning: Kahneman on Risk",
                     image: "images/risk.svg",
-                    type: "internal",
+                    topic: "Cognition",
                     url: "posts/Why-Losing-Hurts-More-Than-Winning-Kahneman-on-Risk.md"
                 },
                 {
                     title: "From Reflexes to Thinking: The First Two Years",
                     image: "images/first_two_years.jpeg",
-                    type: "internal",
+                    topic: "Developmental Science",
                     url: "posts/From-Reflexes-to-Thinking-The-First-Two-Years.md"
                 },
                 {
                     title: "Born Ready: The Reflexes Babies Come With",
                     image: "images/newborn_reflexes.jpeg",
-                    type: "internal",
+                    topic: "Developmental Science",
                     url: "posts/Born-Ready-The-Reflexes-Babies-Come-With.md"
                 },
                 {
                     title: "Language: More Than a Tool for Communication",
                     image: "images/language.png",
-                    type: "internal",
+                    topic: "Cognition",
                     url: "posts/Language:-More-Than-a-Tool-for-Communication.md"
                 },
-
-               {
+                {
                     title: "Are Vision Language Action models actually helping?",
                     image: "images/robot_learning.png",
-                    type: "internal",
+                    topic: "AI & Robotics",
                     url: "posts/Are-Vision-Language-Action-models-actually-helpings.md"
                 },
                 {
                     title: "The Big Picture of AI: Beyond Hacks and Shortcuts",
                     image: "images/TBP.png",
-                    type: "internal",
+                    topic: "AI & Robotics",
                     url: "posts/The-Big-Picture-of-AI-Beyond-Hacks-and-Shortcuts.md"
                 },
                 {
                     title: "Why LLMs Should Avoid Subjective Adjectives?",
                     image: "images/WLS.png",
-                    type: "internal", 
-                    url: "posts/Why-LLMs-Should-Avoid-Subjective-Adjectives.md" // Path to your markdown file
+                    topic: "AI & Robotics",
+                    url: "posts/Why-LLMs-Should-Avoid-Subjective-Adjectives.md"
                 }
             ],
             skills: ["Python", "C++", "TensorFlow", "ROS2", "Gazebo", "MuJoCo", "LeRobot", "Git", "Agentic AI"]
         };
 
-        // --- RENDERERS ---
-        document.getElementById('profile-name').innerText = data.profile.name;
-        document.getElementById('profile-intro').innerText = data.profile.about;
+        // =====================================================================
+        //  RENDERING
+        // =====================================================================
+        const $ = (id) => document.getElementById(id);
+        const slugOf = (pub) => pub.url.split('/').pop().replace(/\.md$/, '')
+            .replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+
+        $('profile-name').textContent = data.profile.name;
+        $('profile-intro').textContent = data.profile.about;
+        $('status-line').textContent = data.profile.status;
+        $('contact-line').textContent = data.profile.contact;
+        $('email-link').href = 'mailto:' + data.profile.email;
+        $('email-link').textContent = data.profile.email;
+        $('social-links').innerHTML = `<a href="${data.profile.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>`;
+        $('year').textContent = new Date().getFullYear();
+
+        // Marquee (content duplicated for a seamless loop)
+        const words = data.interests.map(w => `<span>${w}</span>`).join('');
+        $('marquee').innerHTML = words + words;
 
         // Experience
-        const expContainer = document.getElementById('experience-list');
-        data.experience.forEach(job => {
-            expContainer.innerHTML += `
-                <div class="item" style="cursor: default;">
-                    <div class="item-meta">${job.period}</div>
-                    <div class="item-content">
-                        <h3>${job.role}</h3>
-                        <p style="color:var(--accent); font-size:0.9rem; margin-bottom:0.5rem;">${job.company}</p>
-                        <p>${job.desc}</p>
-                    </div>
-                </div>`;
-        });
+        $('experience-list').innerHTML = data.experience.map(job => `
+            <div class="t-item ${job.current ? 'current' : ''}">
+                <div class="t-period">${job.period}</div>
+                <div>
+                    <h3>${job.role}</h3>
+                    <div class="t-company">${job.company}</div>
+                    <p>${job.desc}</p>
+                </div>
+            </div>`).join('');
 
         // Projects
-                // Projects
-        const projContainer = document.getElementById('project-list');
-        data.projects.forEach(proj => {
-            let tags = proj.stack.map(t => `<span class="tag">${t}</span>`).join('');
-        
-            projContainer.innerHTML += `
-                <div class="item" style="grid-template-columns: 150px 1fr;">
-                    <img src="${proj.image}" class="item-thumbnail" />
+        $('project-list').innerHTML = data.projects.map(p => `
+            <div class="card reveal">
+                <div class="card-media"><img src="${p.image}" alt="" loading="lazy"></div>
+                <div class="card-body">
+                    <h3>${p.title}</h3>
+                    <p>${p.desc}</p>
+                    <div class="tags">${p.stack.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+                    ${p.link ? `<a class="card-link" href="${p.link}" target="_blank" rel="noopener">View code ↗</a>` : ''}
+                </div>
+            </div>`).join('');
 
-        
-                    <div class="item-content">
-                        <h3>${proj.title}</h3>
-                        <p class="item-meta" style="margin-bottom:0.5rem;">Project</p>
-                        <p>${proj.desc}</p>
-                        <div class="tags">${tags}</div>
-                        ${proj.link ? `<a href="${proj.link}" target="_blank"
-                           style="display:block; margin-top:1rem; color:var(--accent); font-weight:600;">
-                            Codebase ↗
-                        </a>` : ''}
-                    </div>
-                </div>`;
-        });
-        
-        
-                // Publications (With Post Logic)
-        // Publications
-        const pubContainer = document.getElementById('publications-list');
-        
-        data.publications.forEach((pub, i) => {
-            let baseCard = `
-                <div class="item" style="grid-template-columns:150px 1fr;" 
-                     ${pub.type === 'internal' ? `onclick="openPost(${i})"` : ''}>
-                    
-                    <img src="${pub.image}" class="item-thumbnail" />
+        // Writing
+        $('publications-list').innerHTML = data.publications.map((pub, i) => `
+            <button class="card post-card reveal ${i === 0 ? 'featured' : ''}" data-index="${i}" data-topic="${pub.topic}">
+                <div class="card-media"><img src="${pub.image}" alt="" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="post-meta"><span class="topic">${pub.topic}</span><span id="rt-${i}"></span></div>
+                    <h3>${pub.title}</h3>
+                    <span class="read-more">Read article →</span>
+                </div>
+            </button>`).join('');
 
-        
-                    <div class="item-content">
-                        <h3 style="margin-bottom:0.8rem;">${pub.title}</h3>
-                        <p style="font-size:0.9rem;">
-                            ${pub.type === 'internal' ? 'Read Article →' : 'External Link ↗'}
-                        </p>
-                    </div>
-                </div>`;
-        
-            if (pub.type === 'external') {
-                pubContainer.innerHTML += `<a href="${pub.url}" target="_blank" class="item">${baseCard}</a>`;
-            } else {
-                pubContainer.innerHTML += baseCard;
-            }
+        document.querySelectorAll('.post-card').forEach(card =>
+            card.addEventListener('click', () => { location.hash = '#/post/' + slugOf(data.publications[card.dataset.index]); }));
+
+        // Topic filters
+        const topics = ['All', ...new Set(data.publications.map(p => p.topic))];
+        $('filters').innerHTML = topics.map((t, i) => `<button class="chip ${i === 0 ? 'active' : ''}" data-topic="${t}">${t}</button>`).join('');
+        $('filters').addEventListener('click', (e) => {
+            const chip = e.target.closest('.chip'); if (!chip) return;
+            document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === chip));
+            const t = chip.dataset.topic;
+            document.querySelectorAll('.post-card').forEach(card => {
+                card.classList.toggle('hidden', t !== 'All' && card.dataset.topic !== t);
+                card.classList.toggle('featured', t === 'All' && card.dataset.index === '0');
+            });
         });
 
+        // Skills
+        $('skills-list').innerHTML = data.skills.map(s => `<span>${s}</span>`).join('');
 
-        document.getElementById('skills-list').innerHTML = data.skills.map(s => `<span class="tag">${s}</span>`).join('');
+        // Read times (fetch posts in the background and cache them for the reader)
+        const postCache = {};
+        const fetchPost = (pub) => postCache[pub.url] ??= fetch(pub.url).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
+        data.publications.forEach((pub, i) => fetchPost(pub).then(text => {
+            const mins = Math.max(1, Math.round(text.split(/\s+/).length / 220));
+            $('rt-' + i).textContent = `· ${mins} min read`;
+        }).catch(() => {}));
 
-        // Contact
-        const el = document.getElementById('email-link'); el.href = "mailto:" + data.profile.email; el.innerText = data.profile.email;
-        document.getElementById('social-links').innerHTML = `<a href="${data.profile.linkedin}" target="_blank">LinkedIn ↗</a>`;
-        document.getElementById('year').innerText = new Date().getFullYear();
+        // =====================================================================
+        //  READER (each post has its own link: #/post/<slug>)
+        // =====================================================================
+        const reader = $('reader'), article = $('article');
+        let lastScroll = 0;
 
+        async function route() {
+            const m = location.hash.match(/^#\/post\/(.+)$/);
+            const pub = m && data.publications.find(p => slugOf(p) === m[1]);
+            if (!pub) { closeReaderView(); return; }
 
-        // --- MODAL & FETCH LOGIC ---
-        async function openPost(index) {
-            const pub = data.publications[index];
-            const modal = document.getElementById('post-modal');
-            const contentDiv = document.getElementById('modal-body-content');
-            
-            // 1. Show Modal & Spinner
-            modal.classList.add('active');
-            contentDiv.innerHTML = '<div class="spinner"></div>';
-
+            if (!reader.classList.contains('open')) lastScroll = window.scrollY;
+            reader.classList.add('open');
+            document.body.classList.add('reading');
+            $('reader-meta').textContent = pub.topic;
+            $('progress').style.width = '0';
+            article.innerHTML = '<div class="spinner"></div>';
+            reader.scrollTop = 0;
+            document.title = pub.title + ' | Balaji Chejarla';
             try {
-                // 2. Fetch the Markdown file
-                const response = await fetch(pub.url);
-                
-                if (!response.ok) throw new Error(`Status ${response.status}`);
-                
-                const text = await response.text();
-                
-                // 3. Render HTML using Marked.js
-                contentDiv.innerHTML = marked.parse(text);
-
-            } catch (error) {
-                // Error Handling
-                contentDiv.innerHTML = `
-                    <h2 style="color:#ff5555">Error Loading Post</h2>
-                    <p>Could not load: <code>${pub.url}</code></p>
-                    <p style="font-size:0.9rem; color:#666">Make sure you are running this on a Local Server (localhost) or GitHub Pages. Browsers block local file fetching (file://) for security.</p>
-                `;
+                const text = await fetchPost(pub);
+                article.innerHTML = marked.parse(text);
+                // Posts reference images as ../images/..., relative to posts/
+                article.querySelectorAll('img').forEach(img => {
+                    const src = img.getAttribute('src');
+                    if (src && src.startsWith('../')) img.setAttribute('src', src.slice(3));
+                });
+                article.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+            } catch (err) {
+                article.innerHTML = `<h2>Couldn't load this post</h2><p>Could not load <code>${pub.url}</code>. If you opened the file directly, run a local server instead (browsers block file:// fetches).</p>`;
             }
         }
 
-        function closeModal(e) {
-            if(e.target.classList.contains('modal-overlay') || e.target.classList.contains('modal-close'))
-                document.getElementById('post-modal').classList.remove('active');
+        function closeReaderView() {
+            if (!reader.classList.contains('open')) return;
+            reader.classList.remove('open');
+            document.body.classList.remove('reading');
+            document.title = 'Balaji Chejarla | AI & Robotics';
+            window.scrollTo({ top: lastScroll, behavior: 'instant' });
         }
+
+        function closeReader() {
+            history.pushState(null, '', location.pathname + location.search);
+            closeReaderView();
+        }
+
+        $('reader-close').addEventListener('click', closeReader);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && reader.classList.contains('open')) closeReader(); });
+        reader.addEventListener('scroll', () => {
+            const max = reader.scrollHeight - reader.clientHeight;
+            $('progress').style.width = (max > 0 ? (reader.scrollTop / max) * 100 : 0) + '%';
+        });
+        window.addEventListener('hashchange', route);
+        window.addEventListener('popstate', route);
+        route();
+
+        // =====================================================================
+        //  NAV + SCROLL REVEAL
+        // =====================================================================
+        window.addEventListener('scroll', () => $('nav').classList.toggle('scrolled', window.scrollY > 20), { passive: true });
+        const io = new IntersectionObserver((entries) => entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }), { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+        // =====================================================================
+        //  HERO: a network that "develops" — nodes are born, connections
+        //  form over time, and nodes near the cursor become active (curiosity).
+        // =====================================================================
+        (function growth() {
+            const canvas = $('growth-canvas'), ctx = canvas.getContext('2d');
+            const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const hero = canvas.parentElement;
+            let w, h, nodes = [], visible = true;
+            const start = performance.now();
+            const mouse = { x: -9999, y: -9999 };
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = canvas.clientWidth; h = canvas.clientHeight;
+                canvas.width = w * dpr; canvas.height = h * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                const count = Math.min(110, Math.floor((w * h) / 12000));
+                nodes = Array.from({ length: count }, () => ({
+                    x: Math.random() * w, y: Math.random() * h,
+                    vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+                    r: Math.random() * 1.6 + 0.6, born: Math.random() * 2500
+                }));
+            }
+
+            function frame(now) {
+                const t = reduce ? 10000 : now - start;
+                const reach = 40 + Math.min(1, t / 5000) * 110;   // connections "mature" over ~5 s
+                ctx.clearRect(0, 0, w, h);
+
+                if (!reduce) for (const n of nodes) {
+                    n.x += n.vx; n.y += n.vy;
+                    if (n.x < 0 || n.x > w) n.vx *= -1;
+                    if (n.y < 0 || n.y > h) n.vy *= -1;
+                    const dx = mouse.x - n.x, dy = mouse.y - n.y;
+                    if (Math.hypot(dx, dy) < 180) { n.x += dx * 0.003; n.y += dy * 0.003; }
+                }
+
+                for (let i = 0; i < nodes.length; i++) {
+                    const a = nodes[i];
+                    if (t < a.born) continue;
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const b = nodes[j];
+                        if (t < b.born) continue;
+                        const d = Math.hypot(a.x - b.x, a.y - b.y);
+                        if (d >= reach) continue;
+                        const near = Math.hypot(mouse.x - (a.x + b.x) / 2, mouse.y - (a.y + b.y) / 2) < 160;
+                        const alpha = (1 - d / reach) * (near ? 0.75 : 0.22);
+                        ctx.strokeStyle = near ? `rgba(110,231,183,${alpha})` : `rgba(236,233,226,${alpha})`;
+                        ctx.lineWidth = near ? 1.1 : 0.6;
+                        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+                    }
+                }
+
+                for (const n of nodes) {
+                    const grow = Math.min(1, Math.max(0, (t - n.born) / 800));
+                    if (!grow) continue;
+                    const active = Math.hypot(mouse.x - n.x, mouse.y - n.y) < 160;
+                    ctx.fillStyle = active ? 'rgba(110,231,183,0.95)' : 'rgba(236,233,226,0.55)';
+                    ctx.beginPath(); ctx.arc(n.x, n.y, n.r * grow * (active ? 1.8 : 1), 0, Math.PI * 2); ctx.fill();
+                }
+
+                if (!reduce && visible) requestAnimationFrame(frame);
+            }
+
+            // Pause the animation when the hero is off-screen
+            new IntersectionObserver(([e]) => {
+                const was = visible; visible = e.isIntersecting;
+                if (visible && !was && !reduce) requestAnimationFrame(frame);
+            }).observe(hero);
+
+            hero.addEventListener('mousemove', (e) => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+            hero.addEventListener('mouseleave', () => { mouse.x = mouse.y = -9999; });
+            window.addEventListener('resize', () => { resize(); if (reduce) frame(0); });
+            resize();
+            requestAnimationFrame(frame);
+        })();
     </script>
 </body>
 </html>
