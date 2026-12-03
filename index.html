@@ -21,8 +21,9 @@
             --line-strong: rgba(255, 255, 255, 0.16);
             --text: #ece9e2;
             --muted: #8d929c;
-            --accent: #6ee7b7;
-            --accent-soft: rgba(110, 231, 183, 0.12);
+            --accent: #00f2ea; /* Neon Cyan */
+            --accent-glow: rgba(0, 242, 234, 0.4);
+            --accent-soft: rgba(0, 242, 234, 0.12);
             --warm: #f3c98b;
             --serif: 'Instrument Serif', Georgia, serif;
             --sans: 'Inter', system-ui, sans-serif;
@@ -69,24 +70,24 @@
         #growth-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
         .hero::after {
             content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-            background: linear-gradient(90deg, rgba(10,12,15,0.85) 0%, rgba(10,12,15,0.45) 45%, transparent 75%),
+            background: linear-gradient(90deg, rgba(10,12,15,0.8) 0%, rgba(10,12,15,0.3) 45%, transparent 70%),
                         linear-gradient(to bottom, transparent 75%, var(--bg));
         }
         .hero .wrap { position: relative; z-index: 1; width: 100%; }
         .eyebrow {
             display: inline-flex; align-items: center; gap: 0.6rem;
             font-family: var(--mono); font-size: 0.78rem; color: var(--muted);
-            border: 1px solid var(--line-strong); border-radius: 999px; padding: 0.4rem 0.9rem;
-            background: rgba(10, 12, 15, 0.5);
+            border: 1px solid rgba(0,242,234,0.25); border-radius: 999px; padding: 0.4rem 0.9rem;
+            background: rgba(0,242,234,0.08); color: var(--accent); box-shadow: 0 0 15px rgba(0,242,234,0.1);
         }
         .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2.2s infinite; }
-        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(110,231,183,0.6); } 70% { box-shadow: 0 0 0 10px rgba(110,231,183,0); } 100% { box-shadow: 0 0 0 0 rgba(110,231,183,0); } }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0,242,234,0.6); } 70% { box-shadow: 0 0 0 10px rgba(0,242,234,0); } 100% { box-shadow: 0 0 0 0 rgba(0,242,234,0); } }
         .hero h1 {
             font-family: var(--serif); font-weight: 400;
             font-size: clamp(3.2rem, 9vw, 7.5rem); line-height: 0.95; letter-spacing: -0.02em;
             margin: 1.8rem 0 1.5rem;
         }
-        .hero h1 em { color: var(--accent); }
+        .hero h1 em { color: var(--accent); text-shadow: 0 0 40px var(--accent-glow); }
         .hero h1 .name { display: block; font-size: 0.42em; color: var(--muted); font-style: normal; margin-bottom: 0.6rem; letter-spacing: 0; }
         .hero p.intro { max-width: 560px; color: #c3c6cc; font-size: 1.1rem; font-weight: 300; }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.4rem; }
@@ -95,9 +96,9 @@
             padding: 0.85rem 1.4rem; border-radius: 999px; font-weight: 500; font-size: 0.95rem;
             border: 1px solid var(--line-strong); transition: all 0.25s;
         }
-        .btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
-        .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -10px var(--accent); }
-        .btn.ghost:hover { border-color: var(--text); }
+        .btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); box-shadow: 0 0 20px -5px var(--accent-glow); }
+        .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 0 30px var(--accent-glow); }
+        .btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
         .scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 1; font-family: var(--mono); font-size: 0.7rem; color: var(--muted); letter-spacing: 0.2em; }
 
         /* ---------- MARQUEE ---------- */
@@ -141,7 +142,17 @@
             overflow: hidden; display: flex; flex-direction: column;
             transition: transform 0.35s cubic-bezier(.2,.8,.2,1), border-color 0.35s, box-shadow 0.35s, opacity 0.8s ease;
         }
-        .card:hover { transform: translateY(-6px); border-color: var(--line-strong); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.8); }
+        .card { position: relative; }
+        .card:hover {
+            transform: translateY(-6px); border-color: var(--accent);
+            box-shadow: 0 0 0 1px rgba(0,242,234,0.15), 0 18px 45px -15px var(--accent-glow);
+        }
+        .card::before {
+            content: ""; position: absolute; top: 0; left: 0; width: 2px; height: 100%; z-index: 1;
+            background: var(--accent); box-shadow: 0 0 12px var(--accent); opacity: 0; transition: opacity 0.3s;
+        }
+        .card:hover::before { opacity: 1; }
+        .card:hover .tag { border-color: rgba(0,242,234,0.3); color: var(--accent); }
         .card-media { aspect-ratio: 16 / 10; overflow: hidden; background: #0d1117; }
         .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
         .card:hover .card-media img { transform: scale(1.05); }
@@ -149,7 +160,8 @@
         .card-body h3 { font-size: 1.15rem; font-weight: 500; line-height: 1.35; }
         .card-body p { color: #a9adb6; font-size: 0.93rem; }
         .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.5rem; }
-        .tag { font-family: var(--mono); font-size: 0.7rem; padding: 0.25rem 0.6rem; border-radius: 6px; background: rgba(255,255,255,0.05); color: var(--muted); }
+        .tag { font-family: var(--mono); font-size: 0.7rem; padding: 0.25rem 0.6rem; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--muted); transition: all 0.2s; }
+        .badge { display: inline-flex; align-items: center; gap: 0.5rem; align-self: flex-start; font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); border: 1px solid rgba(0,242,234,0.3); background: rgba(0,242,234,0.08); border-radius: 999px; padding: 0.2rem 0.7rem; }
         .card-link { font-size: 0.88rem; color: var(--accent); font-weight: 500; }
         .card-link:hover { text-decoration: underline; }
 
@@ -165,7 +177,7 @@
         .post-card { cursor: pointer; text-align: left; font: inherit; color: inherit; }
         .post-card.hidden { display: none; }
         .post-meta { display: flex; gap: 0.5rem; align-items: center; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-        .post-meta .topic { color: var(--warm); }
+        .post-meta .topic { color: var(--accent); }
         .post-card h3 { font-family: var(--serif); font-size: 1.6rem; font-weight: 400; line-height: 1.15; }
         .read-more { margin-top: auto; font-size: 0.88rem; color: var(--muted); transition: color 0.2s; }
         .post-card:hover .read-more { color: var(--accent); }
@@ -177,18 +189,18 @@
         /* ---------- SKILLS ---------- */
         .skills { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2rem; }
         .skills span { padding: 0.65rem 1.15rem; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 0.92rem; transition: all 0.2s; }
-        .skills span:hover { border-color: var(--accent); color: var(--accent); }
+        .skills span:hover { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 15px -3px var(--accent-glow); }
 
         /* ---------- CONTACT ---------- */
         .contact { text-align: center; padding: 9rem 0 6rem; }
         .contact h2 { font-size: clamp(2.6rem, 7vw, 5.5rem); }
-        .contact h2 em { color: var(--accent); }
+        .contact h2 em { color: var(--accent); text-shadow: 0 0 40px var(--accent-glow); }
         .contact p { color: var(--muted); margin: 1rem auto 2.5rem; max-width: 480px; }
         .email {
             font-family: var(--serif); font-size: clamp(1.5rem, 3.5vw, 2.4rem); font-style: italic;
             border-bottom: 1px solid var(--line-strong); padding-bottom: 0.2rem; transition: all 0.25s;
         }
-        .email:hover { color: var(--accent); border-color: var(--accent); }
+        .email:hover { color: var(--accent); border-color: var(--accent); text-shadow: 0 0 25px var(--accent-glow); }
         .socials { margin-top: 2rem; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
         .socials a:hover { color: var(--text); }
 
@@ -209,7 +221,7 @@
         }
         .reader-close { background: none; border: 1px solid var(--line-strong); color: var(--text); border-radius: 999px; padding: 0.45rem 1rem; font: inherit; cursor: pointer; }
         .reader-close:hover { border-color: var(--accent); color: var(--accent); }
-        .progress { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--accent); width: 0; }
+        .progress { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--accent); box-shadow: 0 0 10px var(--accent); width: 0; }
 
         .article { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem 8rem; font-size: 1.08rem; line-height: 1.85; color: #cfd2d8; }
         .article > p:first-child img { width: 100%; max-height: 420px; object-fit: cover; border-radius: var(--radius); margin: 0 0 1.5rem; }
@@ -234,7 +246,7 @@
         .article pre code { background: none; color: #b6bac2; padding: 0; }
         .article table { width: 100%; border-collapse: collapse; margin: 2rem 0; font-size: 0.92rem; display: block; overflow-x: auto; }
         .article th, .article td { border-bottom: 1px solid var(--line); padding: 0.75rem 0.9rem; text-align: left; vertical-align: top; }
-        .article th { color: var(--text); font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; border-bottom-color: var(--line-strong); }
+        .article th { background: rgba(0,242,234,0.08); color: var(--text); font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; border-bottom-color: var(--line-strong); }
         .article tr:hover td { background: rgba(255,255,255,0.02); }
         .spinner { width: 28px; height: 28px; margin: 6rem auto; border: 2px solid var(--line-strong); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.9s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
@@ -381,6 +393,14 @@
             ],
             projects: [
                 {
+                    title: "Tool Affordance Learning",
+                    image: "images/tool_affordance.svg",
+                    stack: ["Robot Learning", "Perception", "Manipulation"],
+                    desc: "Teaching a robot to discover what tools afford — which part to grasp, which part to use, and what effect it has — by interacting with them, the way infants learn to use objects.",
+                    link: "",
+                    current: true
+                },
+                {
                     title: "Personalized Companion Robot",
                     image: "images/companion_bot.png",
                     stack: ["ROS2", "LangChain", "C++"],
@@ -487,6 +507,7 @@
             <div class="card reveal">
                 <div class="card-media"><img src="${p.image}" alt="" loading="lazy"></div>
                 <div class="card-body">
+                    ${p.current ? '<span class="badge"><span class="pulse"></span>In progress</span>' : ''}
                     <h3>${p.title}</h3>
                     <p>${p.desc}</p>
                     <div class="tags">${p.stack.map(t => `<span class="tag">${t}</span>`).join('')}</div>
@@ -644,8 +665,8 @@
                         const d = Math.hypot(a.x - b.x, a.y - b.y);
                         if (d >= reach) continue;
                         const near = Math.hypot(mouse.x - (a.x + b.x) / 2, mouse.y - (a.y + b.y) / 2) < 160;
-                        const alpha = (1 - d / reach) * (near ? 0.75 : 0.22);
-                        ctx.strokeStyle = near ? `rgba(110,231,183,${alpha})` : `rgba(236,233,226,${alpha})`;
+                        const alpha = (1 - d / reach) * (near ? 0.8 : 0.3);
+                        ctx.strokeStyle = near ? `rgba(0,242,234,${alpha})` : `rgba(0,242,234,${alpha * 0.6})`;
                         ctx.lineWidth = near ? 1.1 : 0.6;
                         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
                     }
@@ -655,7 +676,7 @@
                     const grow = Math.min(1, Math.max(0, (t - n.born) / 800));
                     if (!grow) continue;
                     const active = Math.hypot(mouse.x - n.x, mouse.y - n.y) < 160;
-                    ctx.fillStyle = active ? 'rgba(110,231,183,0.95)' : 'rgba(236,233,226,0.55)';
+                    ctx.fillStyle = active ? 'rgba(0,242,234,1)' : 'rgba(0,242,234,0.55)';
                     ctx.beginPath(); ctx.arc(n.x, n.y, n.r * grow * (active ? 1.8 : 1), 0, Math.PI * 2); ctx.fill();
                 }
 
